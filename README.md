@@ -1,6 +1,6 @@
 # Dododo-n.net | NAVYFIELD Tools
 
-オンライン海戦ゲーム NAVYFIELD の編成を比較し、対戦成績を閲覧するための非公式Webツール集です。ランキング・戦績などの統計データは、[NAVYFIELD公式サイト](https://www.navyfield.com/main.aspx)で公開されている情報を独自に集計しています。配布版の統計CSVには架空のデモ用成績を収録しています。Flaskで計算・集計結果を返し、JavaScriptでフォーム操作やデータ表示を行います。
+オンライン海戦ゲーム NAVYFIELD の水兵計算機および成績を閲覧するための非公式Webツール集です。ランキング・戦績などの統計データは、[NAVYFIELD公式サイト](https://www.navyfield.com/main.aspx)で公開されている情報を独自に集計しています。配布版の統計CSVには架空のデモ用成績を収録しています。Flaskで計算・集計結果を返し、JavaScriptでフォーム操作やデータ表示を行います。
 
 | ツール | 機能 |
 | --- | --- |
