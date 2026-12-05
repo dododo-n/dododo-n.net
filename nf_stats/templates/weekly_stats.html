@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t('title_weekly') }}</title>
+    <link rel="stylesheet" href="https://dododo-n.net/nf_stats/static/css/style.css">
+    <style>
+        .lang-switch { position: absolute; top: 10px; right: 10px; font-size: 0.9em; }
+        .lang-switch a { margin-left: 5px; text-decoration: none; color: #3b5c7f; }
+        .lang-switch a.active { font-weight: bold; color: #000; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <a href="?lang=en" class="{{ 'active' if current_lang == 'en' else '' }}">EN</a> |
+        <a href="?lang=zh" class="{{ 'active' if current_lang == 'zh' else '' }}">ZH</a> |
+	<a href="?lang=ja" class="{{ 'active' if current_lang == 'ja' else '' }}">JA</a> 
+        
+    </div>
+
+    <div class="container">
+        <h1>{{ t('h1_weekly') }}</h1>
+        
+        <div class="nav-links">
+            <a href="./?lang={{ current_lang }}">{{ t('nav_global') }}</a> |
+            <a href="./weekly_stats?lang={{ current_lang }}">{{ t('nav_weekly') }}</a> |
+            <a href="./history_records?lang={{ current_lang }}">{{ t('nav_records') }}</a>
+        </div>
+        
+        <div class="date-info">
+            {{ t('issue_date') }}: <span id="latest-date">{{ latest_date }}</span>
+        </div>
+
+        <div class="search-container">
+            <h2>{{ t('search_id') }}</h2>
+            <input type="text" id="id-search-input" placeholder="{{ t('search_placeholder') }}" value="{{ account_name }}" oninput="showSuggestions()">
+            <button onclick="searchId()">{{ t('search_btn') }}</button>
+            <p id="search-error-message" style="color: red;"></p>
+            <div id="suggestions-container" class="suggestions-container"></div>
+        </div>
+        
+        <div id="ranking-select-container">
+            <label for="ranking-select">{{ t('select_stats') }}:</label>
+            <select id="ranking-select" onchange="loadRanking()">
+                {% for col, display_name in ranking_options %}
+                    <option value="{{ col }}">{{ display_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <h2 id="ranking-title">{{ t('select_stats') }}</h2>
+
+        <div id="ranking-output">
+            <div class="loading" id="loading-message" style="display: none;">
+                {{ t('loading') }}
+            </div>
+            <table id="ranking-table">
+                <thead>
+                    <tr id="table-header-row"></tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="footer-container" style="text-align: center; padding: 20px 0; margin-top: 30px; border-top: 1px solid #e0e6ec; background-color: #f0f3f6;">
+        <span style="font-size: 0.85em; color: #666; display: block;">
+            © <a href="http://dododo-n.net" target="_blank" style="color: #3b5c7f; text-decoration: none;">{{ t('footer_link') }}</a>
+        </span>
+    </div>
+    
+    <script src="https://dododo-n.net/nf_stats/static/js/script.js"></script> 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('ranking-select').value = 'Battles';
+            loadRanking();
+        });
+        
+        function loadRanking() {
+            const selectElement = document.getElementById('ranking-select');
+            const selectedColumn = selectElement.value;
+            const loadingMessage = document.getElementById('loading-message');
+            const tableHeaderRow = document.getElementById('table-header-row');
+            const tableBody = document.getElementById('table-body');
+            const rankingTitle = document.getElementById('ranking-title');
+            
+            rankingTitle.textContent = '...';
+            tableHeaderRow.innerHTML = '';
+            tableBody.innerHTML = '';
+            loadingMessage.style.display = 'block';
+
+            fetch('./get_weekly_ranking', { 
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ column: selectedColumn })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingMessage.style.display = 'none';
+
+                if (data.error) {
+                    rankingTitle.textContent = 'Error: ' + data.error;
+                    return;
+                }
+
+                rankingTitle.textContent = data.title;
+                const accountIndex = data.data_keys.indexOf('Account');
+
+                // 翻訳済みヘッダーを使用
+                if (data.display_headers) {
+                    data.display_headers.forEach(headerText => {
+                        const th = document.createElement('th');
+                        th.textContent = headerText;
+                        tableHeaderRow.appendChild(th);
+                    });
+                } else {
+                    // フォールバック
+                    data.data_keys.forEach(key => {
+                        const th = document.createElement('th');
+                        th.textContent = key;
+                        tableHeaderRow.appendChild(th);
+                    });
+                }
+
+                data.data_rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    row.forEach((cell, index) => {
+                        const td = document.createElement('td');
+                        
+                        if (index === accountIndex && cell) {
+                            td.textContent = cell;
+                            td.classList.add('clickable-id');
+                            td.onclick = () => searchId(cell); 
+                        } 
+                        else if (cell !== '' && !isNaN(parseFloat(cell))) {
+                            const num = parseFloat(cell);
+                            const key = data.data_keys[index]; 
+
+                            if (key === 'Win Rate') {
+                                td.textContent = num.toFixed(2) + '%';
+                            } 
+                            else if (key === 'Avg Tonnage Sunk') {
+                                td.textContent = Math.round(num).toLocaleString(); 
+                            }
+                            else if (key.startsWith('Avg')) {
+                                td.textContent = num.toFixed(3);
+                            } 
+                            else {
+                                td.textContent = num.toLocaleString();
+                            }
+                        } else {
+                            td.textContent = cell;
+                        }
+                        tr.appendChild(td);
+                    });
+                    tableBody.appendChild(tr);
+                });
+
+            })
+            .catch(error => {
+                loadingMessage.style.display = 'none';
+                rankingTitle.textContent = 'Err: Data acquisition failure';
+                console.error('Fetch error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

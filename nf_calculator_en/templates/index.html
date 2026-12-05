@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NF Sailor Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* 1. カスタムフォントの定義 */
+        @font-face {
+            font-family: 'Juliamo';
+            src: url('https://dl.dropboxusercontent.com/s/5me44aeb19mxm6e/juliamo.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* 2. 切り替え用クラス（bodyにこれが付くと全体が変わる） */
+        body.active-custom-font, 
+        body.active-custom-font * {
+            font-family: 'Juliamo', 'メイリオ', Meiryo, sans-serif !important;
+        }
+
+        /* 切り替えボタンの装飾 */
+        .btn-font-toggle {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        .btn-font-toggle:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <script id="crew-data" type="application/json">{{ crew_options | tojson }}</script>
+    
+    <header class="site-header">
+        <div class="header-inner">
+        <h1><a href="http://dododo-n.net/nf_calculator_en/" style="color: #000000; text-decoration: none;">NAVYFIELD Sailor Calculator</a></h1>
+
+        <div class="lang-switcher pc-only">
+            <a href="http://dododo-n.net/nf_calculator/" class="lang-btn">JP</a>
+                     <button class="btn-font-toggle" onclick="toggleGlobalFont()">
+                        JU
+                    </button>
+        </div>
+        </div>
+    </header>
+
+    <button id="mobile-menu-btn" onclick="toggleSidebar()">
+        MENU
+    </button>
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+
+    <div class="layout-container">
+        <main class="main-content">
+<div class="calculator-title-container" style="max-width: 1200px; margin: 10px auto; padding: 0 10px;">
+    <input type="text" id="calculator_instance_name" placeholder="Name of this data." 
+           style="width: 100%; padding: 10px; font-size: 1.1em; border: 1px solid #ccc; border-radius: 4px;">
+</div>
+            <h2 class="section-title">Sailor</h2>
+            <div class="tab-header" id="header-sailor" style="margin-bottom:5px;">
+                <button class="add-tab-button" onclick="createNewTab('sailor')" title="add sailor tab">+</button> 
+                <button class="copy-tab-button" onclick="duplicateActiveTab('sailor')" title="copy sailor tab">++</button> 
+                <button id="delete-active-tab-sailor" class="delete-tab-button" onclick="removeActiveTab('sailor')" title="delete sailor tab">-</button>
+            </div>
+
+            <div class="table-caption-info">
+                Click on a selected tab to exclude it from the total.
+            </div>
+            <div id="container-sailor"></div>
+
+	    <hr><hr>
+
+            <h2 class="section-title">Seaman</h2>
+            <div class="tab-header" id="header-seaman">
+                <button class="add-tab-button" onclick="createNewTab('seaman')" title="add seaman"></button>
+            </div>
+            <div id="container-seaman"></div>
+        </main>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header-mobile">
+                <div class="lang-switcher-mobile">
+                    <a href="http://dododo-n.net/nf_calculator/" class="lang-btn">JP</a>
+                     <button class="btn-font-toggle" onclick="toggleGlobalFont()">
+                        JU
+                    </button>
+                </div>
+
+                     
+            </div>
+
+
+            <div class="sticky-content">
+                <div class="sidebar-panel">
+                    <div class="equipment-selectors">
+                        <select id="equip_nation" onchange="filterAllEquipment()">
+                            <option value="">-- Nation --</option>
+                            {% for nation in nations %}<option value="{{ nation }}">{{ nation }}</option>{% endfor %}
+                        </select>
+                        <hr style="margin: 10px 0; border: 0; border-top: 1px dashed #ccc;">
+
+                        <label>FCS:</label>
+                        <select id="select_fcs" onchange="updateEquipDisplay()">
+                            <option value="">-- FCS --</option>
+                        </select>
+                        <div class="equip-res">Guideline: <span id="res_fcs_guideline">0</span></div>
+
+                        <label style="margin-top:10px; display:block;">Gun:</label>
+                        <select id="select_gun" onchange="updateEquipDisplay()">
+                            <option value="">-- Gun --</option>
+                        </select>
+                        <div class="equip-res">Gun: <span id="res_gun_name">-</span> / Range: <span id="res_gun_range">0</span></div>
+
+                        <label style="margin-top:10px; display:block;">Engine:</label>
+                        <select id="select_engine" onchange="updateEquipDisplay()">
+                            <option value="">-- Engine --</option>
+                        </select>
+                        <div class="equip-res">Output: <span id="res_eng_power">-</span> / OH: <span id="res_eng_oh">0</span></div>
+                    </div>
+                </div>
+
+                <style>
+                    .equip-res { font-size: 0.85em; color: #555; padding: 2px 5px; background: #fff; border-radius: 3px; margin-top: 2px; border: 1px solid #eee; }
+                    .equipment-selectors label { font-size: 0.8em; font-weight: bold; color: #3b5c7f; }
+                </style>
+
+                <div class="sidebar-panel">
+                    <h3>Total</h3>
+                    <div class="summary-control">
+ 
+                        <select id="summary_seaman_crew">
+                            <option value="NONE" selected>No Seaman</option>
+                            <option value="1">Seaman1</option>
+                            <option value="2">Seaman1+2</option>
+                            <option value="3">Seaman1+2+3</option>
+                            <option value="4">Seaman1+2+3+4</option>
+                        </select>
+                    </div>
+                    <table class="summary-table">
+                        <tbody>
+                            <tr id="row_total_weight">
+                                <td class="summary-value" id="summary_weight" >TotalWeight：0</td>
+                            </tr>
+                            <tr id="row_guideline">
+                                <td class="summary-value" id="summary_guideline">Guideline：0</td>
+                            </tr>
+                            <tr id="row_repair">  
+                                <td class="summary-value" id="summary_repair">Repair：0.00 /s</td>
+                            </tr>
+                            <tr id="row_engine"> 
+                                <td class="summary-value" id="summary_engine">OH：0.0 /s</td>
+                            </tr>
+                            <tr id="row_sonar"> 
+                                <td class="summary-value" id="summary_sonar">Sonar：0%</td>
+                            </tr>
+                            <tr id="row_helmsman"> 
+                                <td class="summary-value" id="summary_helmsman">AirCharge：0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display:none;">
+                    <span id="res_fcs_weight">0</span>
+                    <span id="res_eng_weight">0</span>
+                </div>
+
+<div class="sidebar-panel">
+    <h3>Save/Load Data</h3>
+    <div class="file-actions">        
+        <input type="text" id="export_filename" placeholder="Filename(save)">
+        
+        <div class="button-group">
+            <button onclick="exportToJsonFile()" class="btn-save">Save</button>
+            <input type="file" id="import_file" accept=".json" style="display: none;" onchange="importFromJsonFile(event)">
+        </div>
+
+	<hr style="margin: 10px 0; border: 0; border-top: 1px dashed #ccc;">
+
+        <input type="text" id="import_id" placeholder="File ID (*_ID.json)">
+        <div class="button-group">
+            <button onclick="handleImportClick()" class="btn-load">Load</button>
+            <input type="file" id="import_file" accept=".json" style="display: none;" onchange="importFromJsonFile(event)">
+        </div>
+
+        <span id="save-message"></span>
+
+<small style="color: #666; display: block; font-size:0.8em;">
+<p>SampleID : Gem8hBAF</p>
+<p>If you enter and load the ID generated when you saved the file (the "ID" part of *_"ID".json), the data will be restored from the ID without uploading the json.</p>
+<p>If no ID is entered, it will restore the data from the uploaded json.<p>
+</small>
+    </div>
+</div>
+
+            </div>
+        </aside>
+    </div>
+
+    <template id="common-template">
+        <div class="tab-content">
+            <div style="text-align: center; margin-bottom: 20px;">
+
+                <table class="crew-selection-table" style="width: 100%; margin-bottom: 10px;">
+                    <tr>
+                        <th class="input-cell" style="width: 25%;">SailorName</th>
+                        <td class="input-cell" colspan="3"><input type="text" value="" id="sailor_name" style="width: 100%;"></td>
+                    </tr>
+                </table>
+
+                <table class="settings-table">
+                <tr>
+                    <th class="input-cell">Level</th>
+                    <td class="input-cell"><input type="number" value="125" id="setting_level" min="1" max="125" style="width: 90px;"></td>
+                    <th class="input-cell">Premium Sailors</th>
+                    <td class="input-cell"><select id="special_water"><option value="Apply" selected>Apply</option><option value="None">None</option></select></td>
+                    <th class="input-cell">Use Seaman</th>
+                    <td class="input-cell"><select id="seaman_crew">
+                            <option value="NONE" selected>No select</option>
+                            <option value="1">1</option>
+                            <option value="2">1+2</option>
+                            <option value="3">1+2+3</option>
+                            <option value="4">1+2+3+4</option>
+                        </select></td>
+                </tr>
+                </table>
+            </div>
+
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:250px"><select id="preset_select" style="width: 250px; padding: 8px; margin-right: 10px; font-size: 1em; border: 1px solid #aaa; border-radius: 4px;">
+                            <option value="">-- SailorPreset --</option>
+                            <option value="Santa">Santa (ALL19)</option>
+                            <option value="NF X">NF-X (ALL18)</option>
+                            <option value="A-HERO">A-HERO (ALL16)</option>
+                            <option value="HERO">HERO (ALL14)</option>
+                            <option value="ALL10">ALL10</option>
+                            <option value="ALL9">ALL9</option>
+                            <option value="Neutral">Neutral (Pot15/Other12)</option>
+                            <option value="SE-Pot">SE-Potential (Pot18/Other10)</option>
+                            <option value="SE-Acc">SE-Accuracy (Acc15/Rel12/Other10)</option>
+                            <option value="SE-Rel">SE-Reload (Acc12/Rel15/Other10)</option>
+                            <option value="SE-Tor">SE-Torpedo (Tor15/Other10)</option>
+                            <option value="SE-Rep">SE-Repair (Rep15/Other10)</option>
+                            <option value="SE-Res">SE-Restore (Res15/Other10)</option>
+                            <option value="SE-Eng">SE-Engine (Eng15/Other10)</option>
+                            <option value="SE-Fig">SE-Fighter (Fig15/Other10)</option>
+                            <option value="SE-Bom">SE-Bomber (Bom15/Other10)</option>
+                            <option value="AE-Acc">AE-Accuracy (Acc17/Rel14/Other10)</option>
+                            <option value="AE-Rel">AE-Reload (Acc14/Rel17/Other10)</option>
+                            <option value="AE-Tor">AE-Torpedo (Tor17/Other10)</option>
+                            <option value="AE-Rep">AE-Repair (Rep17/Other10)</option>
+                            <option value="AE-Res">AE-Restore (Res17/Other10)</option>
+                            <option value="AE-Eng">AE-Engine (Eng17/Other10)</option>
+                            <option value="AE-Fig">AE-Fighter (Fig17/Other10)</option>
+                            <option value="AE-Bom">AE-Bomber (Bom17/Other10)</option>
+                            <option value="E-Pot">E-Potential (Pot16/Other9)</option>
+                            <option value="E-Acc">E-Accuracy (Acc13/Other9)</option>
+                            <option value="E-Rel">E-Reload (Rel13/Other9)</option>
+                            <option value="E-Tor">E-Torpedo (Tor13/Other9)</option>
+                            <option value="E-Rep">E-Repair (Rep13/Other9)</option>
+                            <option value="E-Res">E-Restore (Res13/Other9)</option>
+                            <option value="E-Eng">E-Engine (Eng13/Other9)</option>
+                            <option value="E-Fig">E-Fighter (Fig13/Other9)</option>
+                            <option value="E-Bom">E-Bomber (Bom13/Other9)</option>
+                        </select></th>
+                        <th class="input-cell" style="width:100px">Initial</th>
+                        <th>Growth</th>
+                        <th>Ability</th>
+                        <th>True Ability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Potential</td><td class="input-cell"><input type="number" value="18" id="pot_initial"></td><td class="calculation-cell" id="pot_increase">0</td><td class="calculation-cell" id="pot_ability"></td><td class="calculation-cell" id="pot_performance"></td></tr>
+                    <tr><td>Accuracy</td><td class="input-cell"><input type="number" value="18" id="acc_initial"></td><td class="calculation-cell" id="acc_increase">0</td><td class="calculation-cell" id="acc_ability"></td><td class="calculation-cell" id="acc_performance"></td></tr>
+                    <tr><td>Reload</td><td class="input-cell"><input type="number" value="18" id="rel_initial"></td><td class="calculation-cell" id="rel_increase">0</td><td class="calculation-cell" id="rel_ability"></td><td class="calculation-cell" id="rel_performance"></td></tr>
+                    <tr><td>Torpedo</td><td class="input-cell"><input type="number" value="18" id="tor_initial"></td><td class="calculation-cell" id="tor_increase">0</td><td class="calculation-cell" id="tor_ability"></td><td class="calculation-cell" id="tor_performance"></td></tr>
+                    <tr><td>AntiAir</td><td class="input-cell"><input type="number" value="18" id="aa_initial"></td><td class="calculation-cell" id="aa_increase">0</td><td class="calculation-cell" id="aa_ability"></td><td class="calculation-cell" id="aa_performance"></td></tr>
+                    <tr><td>Repair</td><td class="input-cell"><input type="number" value="18" id="rep_initial"></td><td class="calculation-cell" id="rep_increase">0</td><td class="calculation-cell" id="rep_ability"></td><td class="calculation-cell" id="rep_performance"></td></tr>
+                    <tr><td>Restore</td><td class="input-cell"><input type="number" value="18" id="res_initial"></td><td class="calculation-cell" id="res_increase">0</td><td class="calculation-cell" id="res_ability"></td><td class="calculation-cell" id="res_performance"></td></tr>
+                    <tr><td>Engine</td><td class="input-cell"><input type="number" value="18" id="eng_initial"></td><td class="calculation-cell" id="eng_increase">0</td><td class="calculation-cell" id="eng_ability"></td><td class="calculation-cell" id="eng_performance"></td></tr>
+                    <tr><td>Aircraft</td><td class="input-cell"><input type="number" value="18" id="air_initial"></td><td class="calculation-cell" id="air_increase">0</td><td class="calculation-cell" id="air_ability"></td><td class="calculation-cell" id="air_performance"></td></tr>
+                    <tr><td>Fighter</td><td class="input-cell"><input type="number" value="18" id="fig_initial"></td><td class="calculation-cell" id="fig_increase">0</td><td class="calculation-cell" id="fig_ability"></td><td class="calculation-cell" id="fig_performance"></td></tr>
+                    <tr><td>Bomber</td><td class="input-cell"><input type="number" value="18" id="bom_initial"></td><td class="calculation-cell" id="bom_increase">0</td><td class="calculation-cell" id="bom_ability"></td><td class="calculation-cell" id="bom_performance"></td></tr>
+                </tbody>
+            </table>
+
+            <table class="calculation-table" id="personnel_table" style="margin-bottom:5px;">
+                <tr id="personnel_header_row"> <th>MaxPerson</th>
+                    <th class="input-cell" id="recruit_header" style="width:20%; cursor: pointer;">Recruit</th>
+                    <th class="input-cell" id="expert_header" style="width:20%; cursor: pointer;">Expert</th>
+                    <th class="input-cell" id="veteran_header" style="width:20%; cursor: pointer;">Veteran</th>
+                    <th>Weight</th>
+                    <th>SSWeight</th>
+                </tr>
+                <tr id="personnel_input_row"> <td id="max_crew">0</td>
+                    <td class="input-cell"><input type="number" min="0" value="" id="recruit_crew"></td>
+                    <td class="input-cell"><input type="number" min="0" value="" id="expert_crew"></td>
+                    <td class="input-cell"><input type="number" min="0" value="" id="veteran_crew"></td>
+                    <td id="weight">0</td>
+                    <td id="ss_weight">0</td>
+                </tr>
+            </table>
+<div class="table-caption-info">
+    Clicking on the Rec/Exp/Vet labels will replenish any missing personnel to the maximum.
+</div>
+            <hr>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                <table class="crew-selection-table" style="width: 90%; margin-bottom:5px;">
+                    <tr>
+                        <td style="width: 20%;">
+                            <select id="auto_nation_select" style="width: 100%;">
+                                <option value="NONE" selected>-- Nation --</option>
+                                    {% for nation in nations %}<option value="{{ nation }}">{{ nation }}</option>{% endfor %}
+                            </select>
+                        </td>
+                        <td>
+                            <select id="crew_preset_select" style="width: 100%;"> 
+                                <option value="NONE" selected>-- ClassPreset --</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <button id="apply_autojob_button" class="action-button" disabled style="padding: 8px 20px; border-radius: 5px; font-weight: bold; font-size: 1em; background-color: #5cb85c; border-color: #4cae4c; color: white;">Select</button>
+            </div>
+            <span id="preset_status" style="color: #a94442; font-weight: bold; font-size: 0.9em; flex-grow: 1;"></span>
+
+            <table class="crew-selection-table" style="margin-top:10px;">
+                <tr>
+                    <th class="input-cell">Nation</th>
+                    <td class="calculation-cell" colspan="1"> 
+                        <select id="select_nation" disabled> 
+                            <option value="N" selected>N</option>
+                            {% for nation in nations %}<option value="{{ nation }}">{{ nation }}</option>{% endfor %}
+                        </select>
+                    </td>
+                    <th>ChangeLV</th>
+                </tr>
+                {% for i in range(1, 7) %}
+                <tr id="reclass_row_{{ i }}"> 
+                    <th>Class {{ i }}</th>
+                    <td class="input-cell"><select id="crew_type_{{ i }}"><option value="NONE" selected>No select</option></select></td>
+                    <td class="input-cell"><input type="number" value="12" id="reclass_lv_{{ i }}" style="width: 80px;"></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </template>
+
+    <div id="footer-container" style="text-align: center; padding: 20px 0; margin-top: 30px; border-top: 1px solid #e0e6ec; background-color: #f0f3f6;">
+        <span style="font-size: 0.85em; color: #666; display: block;">
+            © <a href="http://dododo-n.net" target="_blank" style="color: #3b5c7f; text-decoration: none;">Dododo-n.net</a>
+        </span>
+    </div>
+
+<script id="fcs-raw" type="application/json">{{ fcs_data | tojson }}</script>
+<script id="gun-raw" type="application/json">{{ gun_data | tojson }}</script>
+<script id="engine-raw" type="application/json">{{ engine_data | tojson }}</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+    function toggleGlobalFont() {
+        document.body.classList.toggle('active-custom-font');
+    }
+
+    let DATA_FCS = [], DATA_GUN = [], DATA_ENG = [];
+
+    try {
+        DATA_FCS = JSON.parse(document.getElementById('fcs-raw').textContent);
+        DATA_GUN = JSON.parse(document.getElementById('gun-raw').textContent);
+        DATA_ENG = JSON.parse(document.getElementById('engine-raw').textContent);
+        console.log("Data loaded:", DATA_FCS.length, DATA_GUN.length, DATA_ENG.length);
+    } catch (e) {
+        console.error("Data parse error:", e);
+    }
+
+    // Nationが変わったら全リストを更新
+    function filterAllEquipment() {
+        const nation = document.getElementById('equip_nation').value;
+    
+        const updateList = (id, data, key) => {
+        const select = document.getElementById(id);
+        if(!select) return;
+            select.innerHTML = `<option value="">-- Select --</option>`;
+        
+            // フィルタリング処理
+            data.filter(d => d.Nation === nation).forEach(d => {
+                const opt = document.createElement('option');
+                // key (FCS) がデータ内に存在するか確認しながら追加
+                if (d[key]) {
+                    opt.value = d[key];
+                    opt.textContent = d[key];
+                    select.appendChild(opt);
+                }
+            });
+        };
+
+        updateList('select_fcs', DATA_FCS, 'FCS');
+        updateList('select_gun', DATA_GUN, 'Class');
+        updateList('select_engine', DATA_ENG, 'Engine');
+    }
+
+    function updateEquipDisplay() {
+        // 1. 現在SelectされているNationを取得
+        const nation = document.getElementById('equip_nation').value;
+    
+        const fcsName = document.getElementById('select_fcs').value;
+        const gunName = document.getElementById('select_gun').value;
+        const engName = document.getElementById('select_engine').value;
+
+        // 2. 検索条件に「Nation (d.Nation === nation)」を追加して、正しいデータを特定する
+        const _selected_row_fcs = DATA_FCS.find(d => d.FCS === fcsName && d.Nation === nation) || { Guideline: 0, Weight: 0 };
+        const _selected_row_gun = DATA_GUN.find(d => d.Class === gunName && d.Nation === nation) || { Gun: "-", Range: 0 };
+        const _selected_row_eng = DATA_ENG.find(d => d.Engine === engName && d.Nation === nation) || { Output: "-", OH: 0, Weight: 0 };
+
+        // 各表示用スパンの更新
+        document.getElementById('res_fcs_guideline').textContent = _selected_row_fcs.Guideline;
+        document.getElementById('res_fcs_weight').textContent = _selected_row_fcs.Weight || 0;
+
+        document.getElementById('res_gun_name').textContent = _selected_row_gun.Gun;
+        document.getElementById('res_gun_range').textContent = _selected_row_gun.Range;
+
+        document.getElementById('res_eng_power').textContent = _selected_row_eng.Output;
+        document.getElementById('res_eng_oh').textContent = _selected_row_eng.OH;
+        document.getElementById('res_eng_weight').textContent = _selected_row_eng.Weight || 0;
+
+        // 既存の計算関数を呼び出す
+        if (typeof calculateAll === "function") calculateAll();
+        updateSummaryDisplay();
+    }
+
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        if (sidebar && overlay) {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+    }
+    </script>
+</body>
+</html>

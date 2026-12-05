@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t('title_id_detail') }} - {{ account_name }}</title>
+    <link rel="stylesheet" href="https://dododo-n.net/nf_stats/static/css/style.css">
+    <style>
+        .lang-switch { position: absolute; top: 10px; right: 10px; font-size: 0.9em; }
+        .lang-switch a { margin-left: 5px; text-decoration: none; color: #3b5c7f; }
+        .lang-switch a.active { font-weight: bold; color: #000; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <a href="?lang=en" class="{{ 'active' if current_lang == 'en' else '' }}">EN</a> |
+        <a href="?lang=zh" class="{{ 'active' if current_lang == 'zh' else '' }}">ZH</a> |
+        <a href="?lang=ja" class="{{ 'active' if current_lang == 'ja' else '' }}">JA</a> 
+        
+    </div>
+
+    <div class="container">
+        <h1>{{ t('h1_id_detail') }} : {{ account_name }}</h1>
+
+        <div class="nav-links">
+            <a href="../?lang={{ current_lang }}">{{ t('nav_global') }}</a> |
+            <a href="../weekly_stats?lang={{ current_lang }}">{{ t('nav_weekly') }}</a> |
+            <a href="../history_records?lang={{ current_lang }}">{{ t('nav_records') }}</a>
+        </div>
+        
+        <div class="search-container">
+            <h2>{{ t('search_id') }}</h2>
+            <input type="text" id="id-search-input" placeholder="{{ t('search_placeholder') }}" value="{{ account_name }}" oninput="showSuggestions()">
+            <button onclick="searchId()">{{ t('search_btn') }}</button>
+            <p id="search-error-message" style="color: red;"></p>
+            <div id="suggestions-container" class="suggestions-container"></div>
+        </div>
+        
+        <h2>{{ t('h2_global_stats') }}</h2>
+        <table class="detail-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>{{ t('th_value') }}</th>
+                    <th>{{ t('th_battles_avg') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value, avg in detail_table_data %}
+                <tr>
+                    <th>{{ key }}</th>
+                    <td>{{ value }}</td>
+                    <td>{{ avg }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        {% if latest_weekly_date %}
+            <hr>
+            <h2>{{ t('h2_weekly_stats') }}</h2>
+            
+            {% if weekly_table_data %}
+                <table class="detail-table weekly-stats-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>{{ t('th_value') }}</th> 
+                            <th>{{ t('th_battles_avg') }}</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for key, value, avg in weekly_table_data %}
+                        <tr>
+                            <th>{{ key }}</th>
+                            <td>{{ value }}</td>
+                            <td>{{ avg }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>{{ t('msg_no_weekly_id') }}</p>
+            {% endif %}
+        {% else %}
+            <hr>
+            <p>{{ t('msg_no_weekly_data') }}</p>
+        {% endif %}
+
+    </div>
+    <div id="footer-container" style="text-align: center; padding: 20px 0; margin-top: 30px; border-top: 1px solid #e0e6ec; background-color: #f0f3f6;">
+        <span style="font-size: 0.85em; color: #666; display: block;">
+            © <a href="http://dododo-n.net" target="_blank" style="color: #3b5c7f; text-decoration: none;">{{ t('footer_link') }}</a>
+        </span>
+    </div>
+
+    <script src="https://dododo-n.net/nf_stats/static/js/script.js"></script>
+</body>
+</html>

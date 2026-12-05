@@ -1,0 +1,4 @@
+﻿Account,Fleet,Battles,Win,Tonnage Sunk,# of Frigates(FF) Sunk,# of Destroyers(DD) Sunk,# of Light Cruisers(CL) Sunk,# of Heavy Cruisers(CA) Sunk,# of Carriers(CV) Sunk,# of Battleships(BB) Sunk,# of Submarines(SS) Sunk
+DemoCaptain1,Demo Fleet,25,20,31250,1,1,1,1,1,1,1
+DemoCaptain2,Demo Fleet,20,15,25000,2,2,2,2,2,2,2
+DemoCaptain3,Demo Fleet,15,10,18750,3,3,3,3,3,3,3

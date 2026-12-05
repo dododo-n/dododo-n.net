@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t('title_records') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .lang-switch { position: absolute; top: 10px; right: 10px; font-size: 0.9em; }
+        .lang-switch a { margin-left: 5px; text-decoration: none; color: #3b5c7f; }
+        .lang-switch a.active { font-weight: bold; color: #000; text-decoration: underline; }
+        .record-section { margin-bottom: 50px; padding-bottom: 20px; display: none; }
+        .record-section.active { display: block; }
+        .record-date { background: #333; color: #fff; padding: 10px; font-size: 1.2em; border-radius: 5px; margin-bottom: 10px;}
+        .selector-container { background: #f4f4f4; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #ddd; }
+        select { padding: 10px; font-size: 1.1em; width: 250px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .top-id a { color: #d32f2f; text-decoration: none; font-weight: bold; }
+        .top-id a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <a href="?lang=en" class="{{ 'active' if current_lang == 'en' else '' }}">EN</a> |
+        <a href="?lang=zh" class="{{ 'active' if current_lang == 'zh' else '' }}">ZH</a> |
+        <a href="?lang=ja" class="{{ 'active' if current_lang == 'ja' else '' }}">JA</a> 
+        
+    </div>
+
+    <div class="container">
+        <h1>{{ t('h1_records') }}</h1>
+        
+        <div class="nav-links">
+            <a href="./?lang={{ current_lang }}">{{ t('nav_global') }}</a> |
+            <a href="./weekly_stats?lang={{ current_lang }}">{{ t('nav_weekly') }}</a> |
+            <strong><a href="./history_records?lang={{ current_lang }}">{{ t('nav_records') }}</a></strong>
+        </div>
+
+        {% if all_time_best %}
+        <div class="all-time-section" style="border: 2px solid #d32f2f; padding: 15px; background-color: #fffafb; margin-top: 20px;">
+            <h2 style="color: #d32f2f; margin-top: 0;">{{ t('h2_all_time') }}</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ t('th_category') }}</th>
+                        <th>{{ t('th_average') }}</th>
+                        <th>{{ t('th_champion') }}</th>
+                        <th>{{ t('th_score') }}</th>
+                        <th></th>
+                        <th>{{ t('th_battles') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in all_time_best %}
+                    <tr>
+                        <td>{{ t_header(row['Category']) }}</td>
+                        <td>
+                            {% set val = row['Average (Filtered)']|float(default=none) %}
+                            {% if val is not none %}
+                                {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}{% if 'Win Rate' in row['Category'] or '勝率' in row['Category'] %}%{% endif %}
+                            {% else %}{{ row['Average (Filtered)'] }}{% endif %}
+                        </td>
+                        <td class="top-id"><a href="{{ url_for('id_detail', account_name=row['Top ID']) }}">{{ row['Top ID'] }}</a></td>
+                        <td>
+                            {% set val = row['Top Score']|float(default=none) %}
+                            {% if val is not none %}
+                                {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}{% if 'Win Rate' in row['Category'] or '勝率' in row['Category'] %}%{% endif %}
+                            {% else %}{{ row['Top Score'] }}{% endif %}
+                        </td>
+                        <td>
+                            <small>{{ t(row['Remark1_Label']) }}</small><br>
+                            {% set val = row['Remark1_Value']|float(default=none) %}
+                            {% if val is not none %}
+                                {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}
+                            {% else %}{{ row['Remark1_Value'] }}{% endif %}
+                        </td>
+                        <td>
+                            {% set val = row['Remark2_Value']|float(default=none) %}
+                            {% if val is not none %}
+                                {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}
+                            {% else %}{{ row['Remark2_Value'] }}{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <hr style="margin: 40px 0;">
+
+        <h2>{{ t('h2_weekly_record') }}</h2>
+        <div class="selector-container">
+            <label for="date-selector"><strong>{{ t('label_select_date') }}:</strong></label><br><br>
+            <select id="date-selector" onchange="switchDate()">
+                {% for record in weekly_records %}
+                <option value="date-{{ record.date }}">{{ record.date }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div id="weekly-records-container">
+            {% for record in weekly_records %}
+            <div id="date-{{ record.date }}" class="record-section">
+                <div class="record-date">{{ t('issue_date') }}: {{ record.date }}</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{{ t('th_category') }}</th>
+                            <th>{{ t('th_average') }}</th>
+                            <th>{{ t('th_weekly_champion') }}</th>
+                            <th>{{ t('th_score') }}</th>
+                            <th></th>
+                            <th>{{ t('th_battles') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in record.rows %}
+                        <tr>
+                            <td>{{ t_header(row['Category']) }}</td>
+                            <td>
+                                {% set val = row['Average (All_B>=1)']|float(default=none) %}
+                                {% if val is not none %}
+                                    {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}{% if 'Win Rate' in row['Category'] or '勝率' in row['Category'] %}%{% endif %}
+                                {% else %}{{ row['Average (All_B>=1)'] }}{% endif %}
+                            </td>
+                            <td class="top-id"><a href="{{ url_for('id_detail', account_name=row['Top ID']) }}">{{ row['Top ID'] }}</a></td>
+                            <td>
+                                {% set val = row['Top Score']|float(default=none) %}
+                                {% if val is not none %}
+                                    {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}{% if 'Win Rate' in row['Category'] or '勝率' in row['Category'] %}%{% endif %}
+                                {% else %}{{ row['Top Score'] }}{% endif %}
+                            </td>
+                            <td>
+                                <small>{{ t(row['Remark1_Label']) }}</small><br>
+                                {% set val = row['Remark1_Value']|float(default=none) %}
+                                {% if val is not none %}
+                                    {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}
+                                {% else %}{{ row['Remark1_Value'] }}{% endif %}
+                            </td>
+                            <td>
+                                {% set val = row['Remark2_Value']|float(default=none) %}
+                                {% if val is not none %}
+                                    {{ "{:,}".format(val|int) if val == val|int else "{:,}".format(val) }}
+                                {% else %}{{ row['Remark2_Value'] }}{% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function switchDate() {
+            const sections = document.querySelectorAll('.record-section');
+            sections.forEach(s => s.classList.remove('active'));
+            const selectedDate = document.getElementById('date-selector').value;
+            const targetSection = document.getElementById(selectedDate);
+            if (targetSection) { targetSection.classList.add('active'); }
+        }
+        window.onload = function() { switchDate(); };
+    </script>
+</body>
+</html>

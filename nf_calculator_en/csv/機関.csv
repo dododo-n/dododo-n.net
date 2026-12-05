@@ -1,0 +1,522 @@
+﻿Nation,Engine,Weight,Output,OH
+USN,SS Engine I (Light),90,"2,800 (24%)",16
+USN,SS Engine I,100,"3,200 (30%)",12
+USN,SS Engine I (Heavy),110,"3,250 (36%)",8
+USN,SS Engine II (Light),135,"5,310 (24%)",16
+USN,SS Engine II,150,"5,900 (30%)",12
+USN,SS Engine II (Heavy),165,"6,490 (36%)",8
+USN,SS Engine III (Light),180,"6,372 (24%)",16
+USN,SS Engine III,200,"7,080 (30%)",12
+USN,SS Engine III (Heavy),220,"7,788 (36%)",8
+USN,DD Engine I (Light),270,"46,800 (32%)",16
+USN,DD Engine II (Light),270,"54,000 (32%)",16
+USN,DD Engine III (Light),270,"90,000 (32%)",16
+USN,DD Engine I,300,"52,000 (40%)",12
+USN,DD Engine II,300,"60,000 (40%)",12
+USN,DD Engine III,300,"100,000 (40%)",12
+USN,DD Engine I (Heavy),330,"57,200 (48%)",8
+USN,DD Engine II (Heavy),330,"66,000 (48%)",8
+USN,DD Engine III (Heavy),330,"110,000 (48%)",8
+USN,APA Engine I (Light),450,"7,200 (44%)",14
+USN,APA Engine I,500,"8,000 (55%)",11
+USN,CL Engine I (Light),540,"67,500 (44%)",17
+USN,CL Engine II (Light),540,"90,000 (44%)",17
+USN,APA Engine I (Heavy),550,"8,800 (66%)",8
+USN,CL Engine I,600,"75,000 (55%)",13
+USN,CL Engine II,600,"100,000 (55%)",13
+USN,CL Engine I (Heavy),660,"82,500 (66%)",9
+USN,CL Engine II (Heavy),660,"110,000 (66%)",9
+USN,CA Engine I (Light),900,"96,300 (56%)",20
+USN,CA Engine II (Light),900,"108,000 (56%)",20
+USN,CA Engine III (Light),900,"96,300 (56%)",20
+USN,CL Engine III (Light),900,"83,700 (80%)",17
+USN,CA Engine I,1000,"107,000 (70%)",15
+USN,CA Engine II,1000,"120,000 (70%)",15
+USN,CA Engine III,1000,"107,000 (70%)",15
+USN,CL Engine III,1000,"93,000 (100%)",13
+USN,CV Engine I (Light),1080,"7,650 (80%)",26
+USN,CV Engine II (Light),1080,"90,000 (80%)",26
+USN,CV Engine III (Light),1080,"108,000 (80%)",26
+USN,CV Engine IV (Light),1080,"135,000 (80%)",26
+USN,CV Engine V (Light),1080,"162,000 (80%)",26
+USN,CA Engine I (Heavy),1100,"117,700 (84%)",10
+USN,CA Engine II (Heavy),1100,"132,000 (84%)",10
+USN,CA Engine III (Heavy),1100,"117,700 (84%)",10
+USN,CL Engine III (Heavy),1100,"102,300 (120%)",9
+USN,CV Engine I,1200,"8,500 (100%)",20
+USN,CV Engine II,1200,"100,000 (100%)",20
+USN,CV Engine III,1200,"120,000 (100%)",20
+USN,CV Engine IV,1200,"150,000 (100%)",20
+USN,CV Engine V,1200,"180,000 (100%)",20
+USN,Lexington Engine,1200,"180,000 (100%)",16
+USN,CV Engine I (Heavy),1320,"9,350 (120%)",14
+USN,CV Engine II (Heavy),1320,"110,000 (120%)",14
+USN,CV Engine III (Heavy),1320,"132,000 (120%)",14
+USN,CV Engine IV (Heavy),1320,"165,000 (120%)",14
+USN,CV Engine V (Heavy),1320,"198,000 (120%)",14
+USN,BC Engine (Light),1350,"135,000 (76%)",21
+USN,BB Engine I (Light),1440,"23,400 (80%)",24
+USN,BB Engine II (Light),1440,"27,000 (80%)",24
+USN,BB Engine III (Light),1440,"31,500 (80%)",24
+USN,BB Engine IV (Light),1440,"39,600 (80%)",24
+USN,BB Engine V (Light),1440,"108,900 (96%)",24
+USN,BB Engine VI (Light),1440,"117,000 (96%)",24
+USN,BB Engine VII (Light),1440,"190,800 (80%)",24
+USN,BB Engine VIII (Light),1440,"154,800 (80%)",24
+USN,BC Engine,1500,"150,000 (95%)",16
+USN,BB Engine I,1600,"26,000 (100%)",18
+USN,BB Engine II,1600,"30,000 (100%)",18
+USN,BB Engine III,1600,"35,000 (100%)",18
+USN,BB Engine IV,1600,"44,000 (100%)",18
+USN,BB Engine V,1600,"121,000 (120%)",18
+USN,BB Engine VI,1600,"130,000 (120%)",18
+USN,BB Engine VII,1600,"212,000 (100%)",18
+USN,BB Engine VIII,1600,"172,000 (100%)",18
+USN,BC Engine (Heavy),1650,"165,000 (114%)",12
+USN,BB Engine I (Heavy),1760,"28,600 (120%)",12
+USN,BB Engine II (Heavy),1760,"33,000 (120%)",12
+USN,BB Engine III (Heavy),1760,"38,500 (120%)",12
+USN,BB Engine IV (Heavy),1760,"48,400 (120%)",12
+USN,BB Engine V (Heavy),1760,"133,100 (144%)",12
+USN,BB Engine VI (Heavy),1760,"143,000 (144%)",12
+USN,BB Engine VII (Heavy),1760,"233,200 (120%)",12
+USN,BB Engine VIII (Heavy),1760,"189,200 (120%)",12
+MN,SS Engine I (Light),103.5,"3,132 (24%)",14
+MN,SS Engine I,115,"3,480 (30%)",11
+MN,SS Engine I (Heavy),126.5,"3,828 (36%)",8
+MN,SS Engine II (Light),171,"7,236 (24%)",14
+MN,SS Engine II,190,"8,040 (30%)",11
+MN,SS Engine III (Light),207,"8,683 (24%)",14
+MN,SS Engine II (Heavy),209,"8,844 (36%)",8
+MN,SS Engine III,230,"9,648 (30%)",11
+MN,SS Engine III (Heavy),253,"10,613 (36%)",8
+MN,DD Engine I (Light),270,"49,950 (32%)",13
+MN,DD Engine II (Light),270,"52,988 (32%)",13
+MN,DD Engine III (Light),270,"55,800 (32%)",13
+MN,DD Engine I,300,"55,500 (40%)",10
+MN,DD Engine II,300,"58,875 (40%)",10
+MN,DD Engine III,300,"62,000 (40%)",10
+MN,DD Engine I (Heavy),330,"61,050 (48%)",7
+MN,DD Engine II (Heavy),330,"64,763 (48%)",7
+MN,DD Engine III (Heavy),330,"68,200 (48%)",7
+MN,APA Engine I (Light),450,"7,200 (66%)",8
+MN,APA Engine I,500,"8,000 (55%)",12
+MN,CL Engine I (Light),540,"67,275 (44%)",16
+MN,CL Engine II (Light),540,"70,200 (44%)",16
+MN,CL Engine III (Light),540,"73,013 (44%)",16
+MN,CL Engine IV (Light),540,"86,850 (44%)",16
+MN,APA Engine I (Heavy),550,"8,800 (66%)",8
+MN,CL Engine I,600,"74,750 (55%)",12
+MN,CL Engine II,600,"78,000 (55%)",12
+MN,CL Engine III,600,"81,125 (55%)",12
+MN,CL Engine IV,600,"96,500 (55%)",12
+MN,CL Engine I (Heavy),660,"82,225 (66%)",8
+MN,CL Engine II (Heavy),660,"85,800 (66%)",8
+MN,CL Engine III (Heavy),660,"89,238 (66%)",8
+MN,CL Engine IV (Heavy),660,"106,150 (66%)",8
+MN,CA Engine I (Light),900,"96,638 (50%)",16
+MN,CA Engine II (Light),900,"106,425 (56%)",17
+MN,CA Engine I,1000,"107,375 (63%)",12
+MN,CA Engine II,1000,"118,250 (70%)",13
+MN,CV Engine I (Light),1080,"39,825 (80%)",24
+MN,CV Engine II (Light),1080,"97,032 (80%)",24
+MN,CV Engine III (Light),1080,"134,438 (80%)",24
+MN,CV Engine IV (Light),1080,"169,425 (80%)",20
+MN,CA Engine I (Heavy),1100,"118,113 (75%)",8
+MN,CA Engine II (Heavy),1100,"130,075 (84%)",9
+MN,CV Engine I,1200,"44,250 (100%)",18
+MN,CV Engine II,1200,"107,813 (100%)",18
+MN,CV Engine III,1200,"149,375 (100%)",18
+MN,CV Engine IV,1200,"188,250 (100%)",16
+MN,CV Engine I (Heavy),1320,"48,675 (120%)",12
+MN,CV Engine II (Heavy),1320,"118,594 (120%)",12
+MN,CV Engine III (Heavy),1320,"164,313 (120%)",12
+MN,CV Engine IV (Heavy),1320,"207,075 (120%)",11
+MN,BC Engine I (Light),1350,"87,975 (76%)",20
+MN,BC Engine II (Light),1350,"90,225 (76%)",20
+MN,BB Engine I (Light),1440,"80,775 (72%)",21
+MN,BB Engine II (Light),1440,"88,200 (76%)",21
+MN,BB Engine III (Light),1440,"118,620 (80%)",21
+MN,BB Engine IV (Light),1440,"133,200 (80%)",21
+MN,BB Engine V (Light),1440,"147,825 (80%)",20
+MN,BC Engine I,1500,"97,750 (95%)",15
+MN,BC Engine II,1500,"100,250 (95%)",15
+MN,BB Engine I,1600,"89,750 (90%)",16
+MN,BB Engine II,1600,"98,000 (95%)",16
+MN,BB Engine III,1600,"131,800 (100%)",16
+MN,BB Engine IV,1600,"148,000 (100%)",16
+MN,BB Engine V,1600,"164,250 (100%)",16
+MN,BC Engine I (Heavy),1650,"107,525 (114%)",10
+MN,BC Engine II (Heavy),1650,"110,275 (114%)",10
+MN,BB Engine I (Heavy),1760,"98,725 (108%)",12
+MN,BB Engine II (Heavy),1760,"107,800 (114%)",12
+MN,BB Engine III (Heavy),1760,"144,980 (120%)",12
+MN,BB Engine IV (Heavy),1760,"162,800 (120%)",12
+MN,BB Engine V (Heavy),1760,"180,675 (120%)",11
+IJN,SS Engine I (Light),180,"5,760 (24%)",13
+IJN,SS Engine I,200,"6,400 (30%)",10
+IJN,SS Engine I (Heavy),220,"7,040 (36%)",7
+IJN,DD Engine I (Light),270,"45,000 (32%)",12
+IJN,DD Engine II (Light),270,"46,800 (32%)",12
+IJN,DD Engine III (Light),270,"67,500 (32%)",12
+IJN,SS Engine II (Light),270,"13,140 (24%)",13
+IJN,DD Engine I,300,"50,000 (40%)",9
+IJN,DD Engine II,300,"52,000 (40%)",9
+IJN,DD Engine III,300,"75,000 (40%)",9
+IJN,SS Engine II,300,"14,600 (30%)",10
+IJN,SS Engine III (Light),315,"15,768 (24%)",13
+IJN,DD Engine I (Heavy),330,"55,000 (48%)",6
+IJN,DD Engine II (Heavy),330,"57,200 (48%)",6
+IJN,DD Engine III (Heavy),330,"82,500 (48%)",6
+IJN,SS Engine II (Heavy),330,"16,060 (36%)",7
+IJN,SS Engine III,350,"17,520 (30%)",10
+IJN,SS Engine III (Heavy),385,"19,272 (36%)",7
+IJN,APA Engine I (Light),450,"7,200 (44%)",14
+IJN,APA Engine I,500,"8,000 (55%)",11
+IJN,CL Engine I (Light),540,"81,000 (44%)",14
+IJN,CL Engine II (Light),540,"90,000 (44%)",14
+IJN,CL Engine III (Light),540,"99,000 (44%)",14
+IJN,APA Engine I (Heavy),550,"8,800 (66%)",8
+IJN,CL Engine I,600,"90,000 (55%)",11
+IJN,CL Engine II,600,"100,000 (55%)",11
+IJN,CL Engine III,600,"110,000 (55%)",11
+IJN,CL Engine I (Heavy),660,"99,000 (66%)",8
+IJN,CL Engine II (Heavy),660,"110,000 (66%)",8
+IJN,CL Engine III (Heavy),660,"121,000 (66%)",8
+IJN,CA Engine I (Light),900,"119,700 (56%)",16
+IJN,CA Engine II (Light),900,"136,800 (96%)",14
+IJN,CA Engine III (Light),900,"91,800 (56%)",16
+IJN,CA Engine I,1000,"133,000 (70%)",12
+IJN,CA Engine II,1000,"152,000 (120%)",11
+IJN,CA Engine III,1000,"102,000 (70%)",12
+IJN,CV Engine I (Light),1080,"27,000 (80%)",23
+IJN,CV Engine II (Light),1080,"58,500 (80%)",23
+IJN,CV Engine II-1 (Light),1080,"50,625 (80%)",23
+IJN,CV Engine III (Light),1080,"137,700 (112%)",23
+IJN,CV Engine IV (Light),1080,"117,900 (80%)",23
+IJN,CV Engine V (Light),1080,"144,000 (80%)",23
+IJN,CV Engine VI (Light),1080,"81,900 (80%)",23
+IJN,CV Engine VII (Light),1080,"112,500 (80%)",23
+IJN,CA Engine I (Heavy),1100,"146,300 (84%)",8
+IJN,CA Engine II (Heavy),1100,"167,200 (144%)",8
+IJN,CA Engine III (Heavy),1100,"112,200 (84%)",8
+IJN,CV Engine I,1200,"30,000 (100%)",17
+IJN,CV Engine II,1200,"65,000 (100%)",17
+IJN,CV Engine II-1,1200,"56,250 (100%)",17
+IJN,CV Engine III,1200,"153,000 (140%)",17
+IJN,CV Engine IV,1200,"131,000 (100%)",17
+IJN,CV Engine V,1200,"160,000 (100%)",17
+IJN,CV Engine VI,1200,"91,000 (100%)",17
+IJN,CV Engine VII,1200,"125,000 (100%)",17
+IJN,CV Engine I (Heavy),1320,"33,000 (120%)",12
+IJN,CV Engine II (Heavy),1320,"71,500 (120%)",12
+IJN,CV Engine II-1 (Heavy),1320,"61,875 (120%)",12
+IJN,CV Engine III (Heavy),1320,"168,300 (168%)",12
+IJN,CV Engine IV (Heavy),1320,"144,100 (120%)",12
+IJN,CV Engine V (Heavy),1320,"176,000 (120%)",12
+IJN,CV Engine VI (Heavy),1320,"100,100 (120%)",12
+IJN,CV Engine VII (Heavy),1320,"137,500 (120%)",12
+IJN,BC Engine I (Light),1350,"153,000 (76%)",18
+IJN,BB Engine 1902 (Light),1440,"13,500 (80%)",20
+IJN,BB Engine I (Light),1440,"70,200 (80%)",20
+IJN,BB Engine II (Light),1440,"72,000 (80%)",20
+IJN,BB Engine III (Light),1440,"73,800 (80%)",20
+IJN,BB Engine IV (Light),1440,"122,400 (80%)",20
+IJN,BB Engine V (Light),1440,"135,000 (80%)",20
+IJN,BC Engine I,1500,"170,000 (95%)",14
+IJN,BB Engine 1902,1600,"15,000 (100%)",16
+IJN,BB Engine I,1600,"78,000 (100%)",16
+IJN,BB Engine II,1600,"80,000 (100%)",16
+IJN,BB Engine III,1600,"82,000 (100%)",16
+IJN,BB Engine IV,1600,"136,000 (100%)",16
+IJN,BB Engine V,1600,"150,000 (100%)",16
+IJN,BC Engine I (Heavy),1650,"187,000 (114%)",10
+IJN,BB Engine 1902 (Heavy),1760,"16,500 (120%)",11
+IJN,BB Engine I (Heavy),1760,"85,800 (120%)",11
+IJN,BB Engine II (Heavy),1760,"88,000 (120%)",11
+IJN,BB Engine III (Heavy),1760,"90,200 (120%)",11
+IJN,BB Engine IV (Heavy),1760,"149,600 (120%)",11
+IJN,BB Engine V (Heavy),1760,"165,000 (120%)",11
+KM,SS Engine I (Light),45,999 (24%),11
+KM,SS Engine I,50,"1,110 (30%)",8
+KM,SS Engine I (Heavy),55,"1,221 (36%)",6
+KM,SS Engine II (Light),90,"2,754 (24%)",11
+KM,SS Engine II,100,"3,060 (30%)",8
+KM,SS Engine II (Heavy),110,"3,366 (36%)",6
+KM,SS Engine III (Light),135,"3,305 (24%)",16
+KM,SS Engine III,150,"3,672 (30%)",12
+KM,SS Engine III (Heavy),165,"4,039 (36%)",8
+KM,DD Engine I (Light),270,"63,000 (32%)",10
+KM,DD Engine II (Light),270,"68,400 (32%)",10
+KM,DD Engine I,300,"70,000 (40%)",8
+KM,DD Engine II,300,"76,000 (40%)",8
+KM,DD Engine I (Heavy),330,"77,000 (48%)",5
+KM,DD Engine II (Heavy),330,"83,600 (48%)",5
+KM,APA Engine I (Light),450,"7,200 (44%)",14
+KM,APA Engine I,500,"8,000 (55%)",11
+KM,Project X-G Nuclear Reactor,500,"26,000 (120%)",40
+KM,CL Engine I (Light),540,"61,200 (44%)",12
+KM,CL Engine II (Light),540,"82,800 (44%)",12
+KM,CL Engine III (Light),540,"104,400 (44%)",12
+KM,CL Engine IV (Light),540,"41,400 (80%)",12
+KM,APA Engine I (Heavy),550,"8,800 (66%)",8
+KM,CL Engine I,600,"68,000 (55%)",9
+KM,CL Engine II,600,"92,000 (55%)",9
+KM,CL Engine III,600,"116,000 (55%)",9
+KM,CL Engine IV,600,"46,000 (100%)",9
+KM,CL Engine I (Heavy),660,"74,800 (66%)",6
+KM,CL Engine II (Heavy),660,"101,200 (66%)",6
+KM,CL Engine III (Heavy),660,"127,600 (66%)",6
+KM,CL Engine IV (Heavy),660,"50,600 (120%)",6
+KM,CA Engine (Light),900,"120,600 (56%)",14
+KM,CA Engine II (Light),900,"98,100 (56%)",14
+KM,PS Engine I (Light),900,"48,600 (56%)",14
+KM,PS Engine II (Light),900,"148,500 (64%)",16
+KM,Baram Engine,1000,"1,230,000 (100%)",24
+KM,BB Engine V,1000,"250,000 (120%)",40
+KM,Bismarck Engine,1000,"350,000 (114%)",8
+KM,CA Engine,1000,"134,000 (70%)",11
+KM,CA Engine II,1000,"109,000 (70%)",11
+KM,PS Engine I,1000,"54,000 (70%)",11
+KM,PS Engine II,1000,"165,000 (80%)",12
+KM,CV Engine (Light),1080,"117,000 (80%)",20
+KM,CV Engine II (Light),1080,"180,000 (80%)",20
+KM,CV Engine III (Light),1080,"202,500 (80%)",20
+KM,CV Engine IV (Light),1080,"94,500 (80%)",20
+KM,CA Engine (Heavy),1100,"147,400 (84%)",8
+KM,CA Engine II (Heavy),1100,"119,900 (84%)",8
+KM,PS Engine I (Heavy),1100,"59,400 (84%)",8
+KM,PS Engine II (Heavy),1100,"181,500 (96%)",8
+KM,CV Engine,1200,"130,000 (100%)",16
+KM,CV Engine II,1200,"200,000 (100%)",16
+KM,CV Engine III,1200,"225,000 (100%)",16
+KM,CV Engine IV,1200,"105,000 (100%)",16
+KM,CV Engine (Heavy),1320,"143,000 (120%)",11
+KM,CV Engine II (Heavy),1320,"220,000 (120%)",11
+KM,CV Engine III (Heavy),1320,"247,500 (120%)",11
+KM,CV Engine IV (Heavy),1320,"115,500 (120%)",11
+KM,BC Engine I (Light),1350,"149,400 (76%)",16
+KM,BC Engine II (Light),1350,"158,400 (76%)",16
+KM,BB Engine 1910 (Light),1440,"19,800 (80%)",20
+KM,BB Engine I (Light),1440,"124,200 (80%)",18
+KM,BB Engine II (Light),1440,"126,000 (80%)",18
+KM,BB Engine III (Light),1440,"148,500 (80%)",20
+KM,BB Engine IV (Light),1440,"67,500 (80%)",20
+KM,BC Engine I,1500,"166,000 (95%)",12
+KM,BC Engine II,1500,"176,000 (95%)",12
+KM,BB Engine 1910,1600,"22,000 (100%)",16
+KM,BB Engine I,1600,"138,000 (100%)",14
+KM,BB Engine II,1600,"140,000 (100%)",14
+KM,BB Engine III,1600,"165,000 (100%)",16
+KM,BB Engine IV,1600,"75,000 (100%)",16
+KM,BC Engine I (Heavy),1650,"182,600 (114%)",8
+KM,BC Engine II (Heavy),1650,"193,600 (114%)",8
+KM,BB Engine 1910 (Heavy),1760,"24,200 (120%)",11
+KM,BB Engine I (Heavy),1760,"151,800 (120%)",10
+KM,BB Engine II (Heavy),1760,"154,000 (120%)",10
+KM,BB Engine III (Heavy),1760,"181,500 (120%)",11
+KM,BB Engine IV (Heavy),1760,"82,500 (120%)",11
+SN,SS Engine I (Light),117,"3,150 (24%)",27
+SN,SS Engine I,130,"3,500 (30%)",20
+SN,SS Engine I (Heavy),143,"3,850 (36%)",14
+SN,SS Engine II (Light),180,"7,245 (24%)",27
+SN,SS Engine II,200,"8,050 (30%)",20
+SN,SS Engine II (Heavy),220,"8,855 (36%)",14
+SN,SS Engine III (Light),225,"8,694 (24%)",13
+SN,SS Engine III,250,"9,660 (30%)",10
+SN,DD Engine I (Light),270,"49,770 (32%)",14
+SN,SS Engine III (Heavy),275,"10,626 (36%)",7
+SN,DD Engine I,300,"55,300 (40%)",11
+SN,DD Engine II (Light),315,"52,200 (32%)",14
+SN,DD Engine I (Heavy),330,"60,830 (49%)",8
+SN,DD Engine II,350,"58,000 (40%)",11
+SN,DD Engine III (Light),360,"55,800 (32%)",14
+SN,DD Engine II (Heavy),385,"63,800 (49%)",8
+SN,DD Engine III,400,"62,000 (40%)",11
+SN,DD Engine III (Heavy),440,"68,200 (49%)",8
+SN,APA Engine I (Light),450,"7,200 (44%)",14
+SN,APA Engine I,500,"8,000 (55%)",11
+SN,CL Engine I (Light),540,"67,500 (45%)",14
+SN,APA Engine I (Heavy),550,"8,800 (66%)",8
+SN,CL Engine I,600,"75,000 (56%)",11
+SN,CL Engine II (Light),630,"70,200 (45%)",14
+SN,CL Engine I (Heavy),660,"82,500 (67%)",8
+SN,CL Engine III (Light),675,"72,900 (45%)",16
+SN,CL Engine II,700,"78,000 (56%)",11
+SN,CL Engine III,750,"81,000 (56%)",12
+SN,CL Engine II (Heavy),770,"85,800 (67%)",8
+SN,CV Engine I (Light),810,"78,300 (81%)",22
+SN,CL Engine III (Heavy),825,"89,100 (67%)",8
+SN,CA Engine I (Light),900,"88,200 (57%)",16
+SN,CV Engine I,900,"87,000 (102%)",16
+SN,CA Engine II (Light),945,"92,250 (57%)",16
+SN,CA Engine III (Light),990,"97,155 (57%)",19
+SN,CV Engine I (Heavy),990,"95,700 (122%)",12
+SN,CA Engine I,1000,"98,000 (71%)",12
+SN,CA Engine II,1050,"102,500 (71%)",12
+SN,CV Engine II (Light),1080,"97,200 (81%)",24
+SN,CA Engine I (Heavy),1100,"107,800 (85%)",8
+SN,CA Engine III,1100,"107,950 (71%)",15
+SN,CA Engine II (Heavy),1155,"112,750 (85%)",8
+SN,BC Engine I (Light),1170,"106,776 (77%)",19
+SN,CV Engine II,1200,"108,000 (102%)",19
+SN,CA Engine III (Heavy),1210,"118,745 (85%)",10
+SN,BB Engine I (Light),1260,"110,700 (73%)",19
+SN,BC Engine I,1300,"118,640 (97%)",15
+SN,CV Engine II (Heavy),1320,"118,800 (122%)",12
+SN,BB Engine II (Light),1350,"114,750 (73%)",22
+SN,BB Engine III (Light),1395,"120,600 (77%)",24
+SN,CV Engine III (Light),1395,"117,000 (81%)",27
+SN,BB Engine I,1400,"123,000 (92%)",15
+SN,CV Engine IV (Light),1422,"118,800 (81%)",27
+SN,BC Engine I (Heavy),1430,"130,504 (116%)",10
+SN,BB Engine IV (Light),1440,"127,215 (81%)",24
+SN,BB Engine II,1500,"127,500 (92%)",16
+SN,BB Engine I (Heavy),1540,"135,300 (110%)",10
+SN,BB Engine III,1550,"134,000 (97%)",19
+SN,CV Engine III,1550,"130,000 (102%)",20
+SN,CV Engine IV,1580,"132,000 (102%)",20
+SN,BB Engine IV,1600,"141,350 (102%)",19
+SN,BB Engine II (Heavy),1650,"140,250 (110%)",12
+SN,BB Engine III (Heavy),1705,"147,400 (116%)",12
+SN,CV Engine III (Heavy),1705,"143,000 (122%)",14
+SN,CV Engine IV (Heavy),1738,"145,200 (122%)",14
+SN,BB Engine IV (Heavy),1760,"155,485 (122%)",12
+RN,SS Engine I (Light),90,"2,880 (24%)",17
+RN,SS Engine I,100,"3,200 (30%)",13
+RN,SS Engine I (Heavy),110,"3,520 (36%)",9
+RN,SS Engine II (Light),180,"7,740 (24%)",17
+RN,SS Engine II,200,"8,600 (30%)",13
+RN,SS Engine II (Heavy),220,"9,460 (36%)",9
+RN,DD Engine I (Light),270,"36,000 (32%)",16
+RN,DD Engine II (Light),270,"39,600 (32%)",16
+RN,SS Engine III (Light),270,"9,288 (24%)",14
+RN,DD Engine I,300,"40,000 (40%)",12
+RN,DD Engine II,300,"44,000 (40%)",12
+RN,SS Engine III,300,"10,320 (30%)",11
+RN,DD Engine I (Heavy),330,"44,000 (48%)",8
+RN,DD Engine II (Heavy),330,"48,400 (48%)",8
+RN,SS Engine III (Heavy),330,"11,352 (36%)",8
+RN,APA Engine I (Light),450,"7,200 (44%)",14
+RN,APA Engine I,500,"8,000 (55%)",11
+RN,CL Engine I (Light),540,"55,800 (44%)",18
+RN,CL Engine II (Light),540,"72,000 (44%)",18
+RN,APA Engine I (Heavy),550,"8,800 (66%)",8
+RN,CL Engine I,600,"62,000 (55%)",14
+RN,CL Engine II,600,"80,000 (55%)",14
+RN,CL Engine I (Heavy),660,"68,200 (66%)",10
+RN,CL Engine II (Heavy),660,"88,000 (66%)",10
+RN,CA Engine I (Light),900,"54,000 (56%)",20
+RN,CA Engine II (Light),900,"72,000 (56%)",20
+RN,CA Engine III (Light),900,"84,600 (56%)",20
+RN,CA Engine I,1000,"60,000 (70%)",16
+RN,CA Engine II,1000,"80,000 (70%)",16
+RN,CA Engine III,1000,"94,000 (70%)",16
+RN,CV Engine I (Light),1080,"7,650 (80%)",27
+RN,CV Engine II (Light),1080,"36,000 (80%)",27
+RN,CV Engine III (Light),1080,"81,000 (80%)",27
+RN,CV Engine IV (Light),1080,"99,900 (80%)",27
+RN,CV Engine V (Light),1080,"91,800 (80%)",27
+RN,CV Engine VI (Light),1080,"169,200 (80%)",27
+RN,CA Engine I (Heavy),1100,"66,000 (84%)",11
+RN,CA Engine II (Heavy),1100,"88,000 (84%)",11
+RN,CA Engine III (Heavy),1100,"103,400 (84%)",11
+RN,CV Engine I,1200,"8,500 (100%)",20
+RN,CV Engine II,1200,"40,000 (100%)",20
+RN,CV Engine III,1200,"90,000 (100%)",20
+RN,CV Engine IV,1200,"111,000 (100%)",20
+RN,CV Engine V,1200,"102,000 (100%)",20
+RN,CV Engine VI,1200,"188,000 (100%)",20
+RN,CV Engine I (Heavy),1320,"9,350 (120%)",14
+RN,CV Engine II (Heavy),1320,"44,000 (120%)",14
+RN,CV Engine III (Heavy),1320,"99,000 (120%)",14
+RN,CV Engine IV (Heavy),1320,"122,100 (120%)",14
+RN,CV Engine V (Heavy),1320,"112,200 (120%)",14
+RN,CV Engine VI (Heavy),1320,"206,800 (120%)",14
+RN,BC Engine I (Light),1350,"100,800 (76%)",23
+RN,BC Engine II (Light),1350,"129,600 (76%)",23
+RN,BB Engine 1906 (Light),1440,"20,700 (80%)",20
+RN,BB Engine I (Light),1440,"36,000 (80%)",24
+RN,BB Engine II (Light),1440,"40,500 (80%)",24
+RN,BB Engine III (Light),1440,"72,000 (80%)",24
+RN,BB Engine IV (Light),1440,"99,000 (80%)",24
+RN,BB Engine V (Light),1440,"117,000 (80%)",24
+RN,BC Engine I,1500,"112,000 (95%)",17
+RN,BC Engine II,1500,"144,000 (95%)",17
+RN,BB Engine 1906,1600,"23,000 (100%)",16
+RN,BB Engine I,1600,"40,000 (100%)",19
+RN,BB Engine II,1600,"45,000 (100%)",19
+RN,BB Engine III,1600,"80,000 (100%)",19
+RN,BB Engine IV,1600,"110,000 (100%)",19
+RN,BB Engine V,1600,"130,000 (100%)",19
+RN,BC Engine I (Heavy),1650,"123,200 (114%)",12
+RN,BC Engine II (Heavy),1650,"158,400 (114%)",12
+RN,BB Engine 1906 (Heavy),1760,"25,300 (120%)",11
+RN,BB Engine I (Heavy),1760,"44,000 (120%)",13
+RN,BB Engine II (Heavy),1760,"49,500 (120%)",13
+RN,BB Engine III (Heavy),1760,"88,000 (120%)",13
+RN,BB Engine IV (Heavy),1760,"121,000 (120%)",13
+RN,BB Engine V (Heavy),1760,"143,000 (120%)",13
+RM,SS Engine I (Light),108,"2,700 (24%)",13
+RM,SS Engine I,120,"3,000 (30%)",10
+RM,SS Engine I (Heavy),132,"3,300 (36%)",7
+RM,SS Engine II (Light),180,"3,510 (24%)",13
+RM,SS Engine II,200,"3,900 (30%)",10
+RM,SS Engine III (Light),216,"3,978 (24%)",13
+RM,SS Engine II (Heavy),220,"4,290 (36%)",7
+RM,SS Engine III,240,"4,420 (30%)",10
+RM,SS Engine III (Heavy),264,"4,862 (36%)",7
+RM,DD Engine I (Light),270,"36,000 (32%)",12
+RM,DD Engine I,300,"40,000 (40%)",9
+RM,DD Engine I (Heavy),330,"44,000 (48%)",6
+RM,DD Engine II (Light),360,"40,500 (40%)",12
+RM,DD Engine II,400,"45,000 (50%)",9
+RM,DD Engine II (Heavy),440,"49,500 (60%)",6
+RM,APA Engine I (Light),450,"7,200 (44%)",14
+RM,APA Engine I,500,"8,000 (55%)",11
+RM,DD Engine III (Light),540,"43,200 (44%)",12
+RM,APA Engine I (Heavy),550,"8,800 (66%)",8
+RM,DD Engine III,600,"48,000 (55%)",9
+RM,CL Engine I (Light),612,"85,500 (48%)",14
+RM,DD Engine III (Heavy),660,"52,800 (66%)",6
+RM,CL Engine II (Light),666,"88,200 (52%)",14
+RM,CL Engine I,680,"95,000 (60%)",11
+RM,CL Engine II,740,"98,000 (65%)",11
+RM,CL Engine I (Heavy),748,"104,500 (72%)",8
+RM,CL Engine III (Light),783,"91,800 (56%)",14
+RM,CL Engine II (Heavy),814,"107,800 (78%)",8
+RM,CL Engine III,870,"102,000 (70%)",11
+RM,CL Engine III (Heavy),957,"112,200 (84%)",8
+RM,CA Engine I (Light),972,"95,400 (60%)",16
+RM,CA Engine I,1080,"106,000 (75%)",12
+RM,CA Engine II (Light),1080,"97,650 (60%)",16
+RM,CV Engine I (Light),1080,"97,650 (80%)",23
+RM,CV Engine II (Light),1125,"99,000 (80%)",23
+RM,BB Engine I (Light),1188,"103,500 (64%)",20
+RM,CA Engine I (Heavy),1188,"116,600 (90%)",8
+RM,CV Engine III (Light),1188,"103,500 (80%)",23
+RM,CA Engine II,1200,"108,500 (75%)",12
+RM,CV Engine I,1200,"108,500 (100%)",17
+RM,CV Engine II,1250,"110,000 (100%)",17
+RM,CV Engine IV (Light),1260,"108,000 (80%)",23
+RM,BB Engine II (Light),1305,"110,700 (68%)",20
+RM,BB Engine I,1320,"115,000 (80%)",16
+RM,CA Engine II (Heavy),1320,"119,350 (90%)",8
+RM,CV Engine I (Heavy),1320,"119,350 (120%)",12
+RM,CV Engine III,1320,"115,000 (100%)",17
+RM,CV Engine II (Heavy),1375,"121,000 (120%)",12
+RM,CV Engine IV,1400,"120,000 (100%)",17
+RM,BB Engine III (Light),1422,"117,000 (70%)",20
+RM,BB Engine II,1450,"123,000 (85%)",16
+RM,BB Engine I (Heavy),1452,"126,500 (96%)",11
+RM,CV Engine III (Heavy),1452,"126,500 (120%)",12
+RM,BB Engine IV (Light),1467,"121,050 (76%)",20
+RM,BB Engine V (Light),1530,"126,000 (80%)",20
+RM,CV Engine IV (Heavy),1540,"132,000 (120%)",12
+RM,BB Engine III,1580,"130,000 (87%)",16
+RM,BB Engine II (Heavy),1595,"135,300 (102%)",11
+RM,BB Engine IV,1630,"134,500 (95%)",16
+RM,BB Engine V,1700,"140,000 (100%)",16
+RM,BB Engine III (Heavy),1738,"143,000 (104%)",11
+RM,BB Engine IV (Heavy),1793,"147,950 (114%)",11
+RM,BB Engine V (Heavy),1870,"154,000 (120%)",11
